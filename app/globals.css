@@ -1,26 +1,116 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  /* Brand palette */
+  --color-cream: #fff8e7;
+  --color-cream-dark: #f6ebd2;
+  --color-forest: #174a32;
+  --color-forest-deep: #0e3122;
+  --color-saffron: #d89b2b;
+  --color-saffron-light: #efbe5a;
+  --color-charcoal: #191613;
+  --color-chili: #a83220;
+  --color-wa: #25d366;
+
+  /* Typography */
+  --font-display: var(--font-bebas);
+  --font-sans: var(--font-poppins);
+  --font-urdu: var(--font-nastaliq);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-cream);
+    color: var(--color-charcoal);
+    font-family: var(--font-sans);
+  }
+
+  ::selection {
+    background-color: var(--color-saffron);
+    color: var(--color-charcoal);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-saffron);
+    outline-offset: 2px;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Subtle Mughal star lattice used behind sections */
+.pattern-desi {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cpath d='M28 6l5.5 16.5L50 28l-16.5 5.5L28 50l-5.5-16.5L6 28l16.5-5.5z' fill='%23D89B2B' fill-opacity='0.07'/%3E%3Ccircle cx='28' cy='28' r='1.6' fill='%23D89B2B' fill-opacity='0.1'/%3E%3C/svg%3E");
+}
+
+/* Scrolling ticker */
+.marquee-track {
+  animation: marquee 28s linear infinite;
+}
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+.marquee-reverse {
+  animation-direction: reverse;
+}
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Biryani steam */
+.steam span {
+  position: absolute;
+  bottom: 0;
+  width: 10px;
+  height: 28px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.45);
+  filter: blur(6px);
+  animation: steam-rise 2.8s ease-in-out infinite;
+}
+.steam span:nth-child(2) {
+  left: 26px;
+  animation-delay: 0.7s;
+}
+.steam span:nth-child(3) {
+  left: 52px;
+  animation-delay: 1.4s;
+}
+@keyframes steam-rise {
+  0% {
+    transform: translateY(6px) scaleX(1);
+    opacity: 0;
+  }
+  30% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateY(-52px) scaleX(1.7);
+    opacity: 0;
+  }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
